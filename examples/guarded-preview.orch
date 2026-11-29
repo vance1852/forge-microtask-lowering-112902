@@ -1,0 +1,11 @@
+# 融合会改变取消可见性的规程：
+# 微任务 show draft 与 on cancel 的 undo draft 之间的相对排队位置，
+# 决定取消能否在预览送达前被感知。降低器必须拒绝把它们并入同一轮，
+# 并回指两个源位置；该端需要改用较保守的执行形式（native：关闭 combine）。
+workflow guarded-preview {
+  prepare input
+  microtask show draft
+  await score
+  on cancel undo draft; cleanup bounded within 1
+  on error emit retry
+}

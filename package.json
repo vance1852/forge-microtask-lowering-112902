@@ -1,0 +1,19 @@
+{
+  "name": "orch-lower",
+  "version": "0.1.0",
+  "private": true,
+  "description": "推理任务编排 DSL 的异步降低与观察等价核查工具",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "orch": "./src/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs input.test.mjs records.test.mjs"
+  }
+}

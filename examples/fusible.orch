@@ -1,0 +1,11 @@
+# 可安全融合的规程：两个 prepare 互不影响，中间没有任何观察屏障。
+# compact 宿主会把它们合并到同一轮；native 保留逐轮形式。
+workflow batch-score {
+  prepare context
+  prepare features
+  microtask show draft
+  await score
+  on cancel undo draft; cleanup bounded within 2
+  on error emit retry
+  return summary
+}
