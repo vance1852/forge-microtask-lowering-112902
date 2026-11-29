@@ -73,6 +73,27 @@
       "run": "r2",
       "action": "undo",
       "state": "pending"
+    },
+    {
+      "host": "compact",
+      "run": "r2",
+      "action": "show",
+      "state": "not_observed"
+    },
+    {
+      "host": "compact",
+      "run": "r2",
+      "action": "undo",
+      "state": "canceled_before_delivery"
     }
-  ]
+  ],
+  "referenceTurn": {
+    "microtasks": [
+      "show",
+      "cancel"
+    ],
+    "external": [
+      "score-error"
+    ]
+  }
 }
