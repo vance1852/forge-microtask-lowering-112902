@@ -1,0 +1,78 @@
+{
+  "hosts": {
+    "native": {
+      "yields": [
+        "microtask",
+        "timer"
+      ],
+      "combine": false
+    },
+    "compact": {
+      "yields": [
+        "microtask"
+      ],
+      "combine": true
+    }
+  },
+  "fixtures": [
+    {
+      "id": "f1",
+      "jobs": [
+        "prepare",
+        "show-draft",
+        "score"
+      ],
+      "external": [
+        "cancel",
+        "score-error"
+      ]
+    },
+    {
+      "id": "f2",
+      "jobs": [
+        "prepare",
+        "score"
+      ],
+      "external": [
+        "score-ok"
+      ]
+    }
+  ],
+  "traces": [
+    {
+      "host": "native",
+      "run": "r1",
+      "seq": [
+        "queued:show",
+        "observed:show",
+        "cancel",
+        "observed:undo",
+        "cleanup"
+      ]
+    },
+    {
+      "host": "compact",
+      "run": "r2",
+      "seq": [
+        "queued:show",
+        "cancel",
+        "sent:undo",
+        "cleanup"
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "host": "native",
+      "run": "r1",
+      "action": "undo",
+      "state": "observed"
+    },
+    {
+      "host": "compact",
+      "run": "r2",
+      "action": "undo",
+      "state": "pending"
+    }
+  ]
+}

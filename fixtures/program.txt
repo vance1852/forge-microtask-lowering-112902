@@ -1,0 +1,7 @@
+workflow preview {
+ prepare input
+ microtask show draft
+ await score
+ on cancel undo draft; cleanup
+ on error emit retry
+}
